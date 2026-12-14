@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --mulberry: #49303e;
+  --antique-brass: #b18a50;
+  --flax: #e9ddc8;
+  --soft-ivory: #f7f3e9;
+  --muted-mauve: #75636a;
+  --mulberry-deep: #392430;
+  --hairline: #d8cbb4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-mulberry: var(--mulberry);
+  --color-mulberry-deep: var(--mulberry-deep);
+  --color-antique-brass: var(--antique-brass);
+  --color-flax: var(--flax);
+  --color-soft-ivory: var(--soft-ivory);
+  --color-muted-mauve: var(--muted-mauve);
+  --color-hairline: var(--hairline);
+
+  --color-background: var(--soft-ivory);
+  --color-foreground: var(--mulberry);
+
+  --font-display: var(--font-bitter), Georgia, serif;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--soft-ivory);
+  color: var(--mulberry);
+  font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
+}
+
+/* Restrained warp-and-weft structural grid for technical / swatch panels only */
+.weave-grid {
+  background-image:
+    linear-gradient(to right, rgba(73, 48, 62, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(73, 48, 62, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Selvedge-inspired top/bottom divider tick */
+.selvedge-rule {
+  background-image: repeating-linear-gradient(
+    to right,
+    #b18a50 0,
+    #b18a50 8px,
+    transparent 8px,
+    transparent 14px
+  );
+  height: 2px;
 }
